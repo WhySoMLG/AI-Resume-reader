@@ -30,7 +30,7 @@ if st.button("Analyze Candidate Fit"):
         with st.spinner("Analyzing document and generating score..."):
             try:
                 genai.configure(api_key=api_key)
-                model = genai.GenerativeModel('gemini-1.5-flash')
+                model = genai.GenerativeModel('gemini-1.5-flash-latest')
                 
                 pdf_reader = PyPDF2.PdfReader(uploaded_file)
                 cv_text = ""
