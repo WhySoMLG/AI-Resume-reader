@@ -29,6 +29,7 @@ if st.button("Analyze Candidate Fit"):
     else:
         with st.spinner("Analyzing document and generating score..."):
             try:
+                genai.configure(api_key=api_key)
                 available_models = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
                 best_model = next((m for m in available_models if "flash" in m), available_models[0])
                 model = genai.GenerativeModel(best_model)
