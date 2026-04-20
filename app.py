@@ -1,6 +1,9 @@
 import streamlit as st
 import PyPDF2
 import google.generativeai as genai
+for m in genai.list_models():
+    if 'generateContent' in m.supported_generation_methods:
+        print(m.name)
 
 st.set_page_config(page_title="AI Resume Screener", layout="wide")
 
@@ -30,7 +33,7 @@ if st.button("Analyze Candidate Fit"):
         with st.spinner("Analyzing document and generating score..."):
             try:
                 genai.configure(api_key=api_key)
-                model = genai.GenerativeModel('gemini-1.5-flash-latest')
+                model = genai.GenerativeModel('gemini-1.5-flash-001')
                 
                 pdf_reader = PyPDF2.PdfReader(uploaded_file)
                 cv_text = ""
