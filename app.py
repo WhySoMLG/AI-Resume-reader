@@ -1,9 +1,6 @@
 import streamlit as st
 import PyPDF2
 import google.generativeai as genai
-for m in genai.list_models():
-    if 'generateContent' in m.supported_generation_methods:
-        print(m.name)
 
 st.set_page_config(page_title="AI Resume Screener", layout="wide")
 
