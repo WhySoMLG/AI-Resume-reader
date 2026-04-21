@@ -1,6 +1,6 @@
 import streamlit as st
 import PyPDF2
-from mistralai import Mistral
+import requests
 
 st.set_page_config(page_title="AI Resume Screener", layout="wide")
 
@@ -9,7 +9,6 @@ st.write("Automated Candidate Evaluation Dashboard")
 
 try:
     api_key = st.secrets["MISTRAL_API_KEY"]
-    client = Mistral(api_key=api_key)
 except KeyError:
     st.error("API Key missing. Please configure your secrets.")
     st.stop()
@@ -42,7 +41,7 @@ if st.button("Analyze Candidate Fit"):
                 First, provide a precise match score out of 100. 
                 Then, provide a brief summary of the candidate's strengths.
                 Finally, list any missing requirements or weaknesses.
-                Do not include any other text in your response , Or any type of reccomendations or follow up questions.
+                Do not include any other text in your response, or any type of recommendations or follow up questions.
                 
                 Job Description:
                 {jd_text}
@@ -51,15 +50,22 @@ if st.button("Analyze Candidate Fit"):
                 {cv_text}
                 """
 
-                response = client.chat.complete(
-                    model="mistral-large-latest",
-                    messages=[
-                        {"role": "user", "content": prompt}
-                    ]
+                response = requests.post(
+                    "https://api.mistral.ai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json"
+                    },
+                    json={
+                        "model": "mistral-large-latest",
+                        "messages": [{"role": "user", "content": prompt}]
+                    }
                 )
+                response.raise_for_status()
+                result = response.json()
 
                 st.subheader("Evaluation Results")
-                st.write(response.choices[0].message.content)
+                st.write(result["choices"][0]["message"]["content"])
 
             except Exception as e:
-                st.error(f"An API or processing error occurred: {e}")
+                st.error(f"An error occurred: {e}")
