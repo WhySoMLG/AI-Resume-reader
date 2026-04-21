@@ -3,4 +3,4 @@ pandas
 numpy
 scikit-learn
 PyPDF2
-mistralai
+mistralai>=1.0.0
